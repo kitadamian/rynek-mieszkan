@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b6bcb">
+<title>Rynek mieszkaniowy w Polsce – analiza i kalkulatory (stan: 8 grudnia 2026)</title>
+<meta name="description" content="Informacyjno-edukacyjna analiza polskiego rynku nieruchomości: ceny, demografia, stopy procentowe, inflacja, kredyty, najem, mieszkania społeczne, scenariusze i kalkulatory.">
+<style>
+:root{
+  --bg:#f5f7fa;--card:#ffffff;--text:#14202b;--muted:#566474;--line:#dfe5ea;
+  --accent:#0b6bcb;--accent2:#0d9488;--warn:#b45309;--bad:#b91c1c;--good:#15803d;--chip:#eaf1f8;--shadow:0 1px 2px rgba(0,0,0,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141b;--card:#16202a;--text:#e8eef4;--muted:#9fb0c0;--line:#27323d;
+    --accent:#5aa9ff;--accent2:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--good:#4ade80;--chip:#1d2a36;--shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141b;--card:#16202a;--text:#e8eef4;--muted:#9fb0c0;--line:#27323d;
+  --accent:#5aa9ff;--accent2:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--good:#4ade80;--chip:#1d2a36;--shadow:none;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.brand{font-weight:700;white-space:nowrap}
+nav.menu{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav.menu a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:8px;font-size:.9rem}
+nav.menu a:hover,nav.menu a:focus-visible{background:var(--chip);color:var(--text)}
+button,.btn{font:inherit;cursor:pointer}
+.themebtn{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:10px;padding:8px 12px;white-space:nowrap}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px}
+.hero p{color:var(--muted);max-width:75ch;margin:.4em 0}
+.notice{background:var(--chip);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.93rem}
+section{padding:26px 0 6px}
+section>.wrap>h2{font-size:1.5rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 14px;max-width:80ch}
+h3{font-size:1.08rem;margin:0 0 8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.kpi .l{color:var(--muted);font-size:.85rem}
+.kpi .v{font-size:1.75rem;font-weight:700;line-height:1.2;margin:2px 0}
+.kpi .s{font-size:.82rem;color:var(--muted)}
+.b{display:inline-block;font-size:.7rem;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--line);vertical-align:middle;margin-left:4px;white-space:nowrap}
+.b.o{background:rgba(21,128,61,.12);color:var(--good);border-color:rgba(21,128,61,.35)}
+.b.i{background:rgba(11,107,203,.12);color:var(--accent);border-color:rgba(11,107,203,.35)}
+.b.m{background:rgba(180,83,9,.12);color:var(--warn);border-color:rgba(180,83,9,.35)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.82rem}
+td.best{color:var(--good);font-weight:700}
+td.worst{color:var(--bad)}
+.small{font-size:.84rem;color:var(--muted)}
+.hb-row{display:grid;grid-template-columns:minmax(80px,120px) 1fr;gap:8px;align-items:center;margin:8px 0}
+.hb-l{font-size:.86rem}
+.hb-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hb-line{display:flex;align-items:center;gap:6px;font-size:.78rem}
+.hb-track{flex:1;min-width:0}
+.hb-bar{height:14px;border-radius:3px;min-width:2px}
+.hb-v{width:74px;text-align:right;color:var(--muted);flex:none}
+.s0{background:var(--accent)}.s1{background:var(--accent2)}.s2{background:var(--warn)}
+.hb-bar.neg{background:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+form.calc,.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--muted)}
+input,select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{flex-direction:row;align-items:center;gap:8px;color:var(--text)}
+.check input{width:auto}
+.out{margin-top:12px;padding:12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.out .big{font-size:1.5rem;font-weight:700}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.good{color:var(--good)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button,[role=tab]{border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:999px;padding:8px 14px}
+[role=tab][aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.panel[hidden]{display:none}
+ul.tight{margin:.3em 0 .3em 1.1em;padding:0}
+ul.tight li{margin:.25em 0}
+dl.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 22px;margin:0}
+dl.gloss div{padding:8px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{margin:2px 0 0;color:var(--muted)}
+.heat td{text-align:center}
+footer{margin-top:34px;padding:24px 0 40px;border-top:1px solid var(--line);background:var(--card)}
+.src li{margin:.35em 0;font-size:.9rem;word-break:break-word}
+@media (max-width:560px){
+  .brand{display:none}
+  .hb-row{grid-template-columns:1fr}
+  th,td{padding:7px 6px;font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">🏠 Rynek mieszkań PL</span>
+    <nav class="menu" aria-label="Nawigacja po sekcjach">
+      <a href="#makro">Makro</a><a href="#demografia">Demografia</a><a href="#podaz">Podaż</a><a href="#ceny">Ceny</a>
+      <a href="#dostepnosc">Dostępność</a><a href="#finansowanie">Finansowanie</a><a href="#najem">Najem i społeczne</a>
+      <a href="#porownywarka">Porównywarka</a><a href="#scenariusze">Scenariusze</a><a href="#poradnik">Poradnik</a>
+      <a href="#braki">Braki danych</a><a href="#zrodla">Źródła</a>
+    </nav>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="Zmień motyw kolorystyczny">Motyw: auto</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Rynek mieszkaniowy w Polsce – analiza, kalkulatory i scenariusze</h1>
+  <p>Strona informacyjno-edukacyjna dla osób, które planują zakup, najem lub budowę mieszkania: młodych dorosłych, par, rodzin i osób dojrzałych. Dane zebrano <strong>8 grudnia 2026 r.</strong> z publicznych źródeł (GUS, NBP, gov.pl/BGK, ZBP/AMRON oraz portale branżowe).</p>
+  <div class="notice" role="note">
+    <strong>Jak czytać dane.</strong> Odznaki przy liczbach: <span class="b o">oficjalne</span> – GUS, NBP, ministerstwa, ustawy; <span class="b i">branżowe</span> – ZBP/AMRON i analizy oparte na danych NBP; <span class="b m">wtórne</span> – media i portale, które mogą się różnić metodologią. Gdzie brakuje wiarygodnych danych, piszę o tym wprost (sekcja <a href="#braki">Braki danych</a>). Strona nie stanowi porady finansowej, prawnej ani podatkowej, a jej autor nie jest doradcą finansowym.
+  </div>
+  <noscript><div class="notice">Kalkulatory i wykresy wymagają włączonego JavaScriptu.</div></noscript>
+
+  <div class="grid" aria-label="Najważniejsze wskaźniki">
+    <div class="card kpi"><div class="l">Stopa referencyjna NBP <span class="b o">NBP</span></div><div class="v">3,75%</div><div class="s">bez zmian od marca 2026; decyzja RPP z 2 grudnia</div></div>
+    <div class="card kpi"><div class="l">Inflacja CPI, XI 2026 (szybki szacunek) <span class="b o">GUS</span></div><div class="v">3,1% r/r</div><div class="s">październik: 3,5%; pełne dane GUS 15 grudnia</div></div>
+    <div class="card kpi"><div class="l">PKB, III kw. 2026 <span class="b o">GUS</span></div><div class="v">+3,5% r/r</div><div class="s">II kw.: +4,1%</div></div>
+    <div class="card kpi"><div class="l">Przeciętne wynagrodzenie brutto, X 2026 <span class="b o">GUS</span></div><div class="v">9 405,19 zł</div><div class="s">+6,1% r/r (sektor przedsiębiorstw)</div></div>
+    <div class="card kpi"><div class="l">Bezrobocie rejestrowane, X 2026 <span class="b o">GUS/MRPiPS</span></div><div class="v">5,8%</div><div class="s">zatrudnienie w firmach −0,7% r/r</div></div>
+    <div class="card kpi"><div class="l">Śr. oprocentowanie nowych kredytów mieszk., III kw. <span class="b i">NBP via AMRON</span></div><div class="v">6,01%</div><div class="s">kredyty nowe, kwartalna średnia</div></div>
+    <div class="card kpi"><div class="l">Mieszkania oddane, I–X 2026 <span class="b o">GUS</span></div><div class="v">169,3 tys.</div><div class="s">+2,7% r/r (dane wstępne)</div></div>
+    <div class="card kpi"><div class="l">Ludność Polski, 30.06.2026 <span class="b o">GUS</span></div><div class="v">37,243 mln</div><div class="s">−159 tys. r/r</div></div>
+  </div>
+</div>
+
+<!-- MAKRO -->
+<section id="makro"><div class="wrap">
+  <h2>1. Gospodarka, inflacja i stopy procentowe</h2>
+  <p class="lead">Rata kredytu zależy od stóp procentowych i oczekiwań rynku co do inflacji. Poniżej stan obecny i oficjalna projekcja NBP z listopada 2026 r.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Projekcja NBP (6 listopada 2026) <span class="b o">NBP</span></h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Wskaźnik</th><th>2026</th><th>2027</th><th>2028</th></tr></thead>
+        <tbody>
+          <tr><td>Inflacja CPI (% r/r)</td><td>3,1</td><td>4,2</td><td>2,8</td></tr>
+          <tr><td>Inflacja bazowa (% r/r)</td><td>3,0</td><td>3,3</td><td>2,8</td></tr>
+          <tr><td>PKB (% r/r)</td><td>3,6</td><td>2,8</td><td>2,8</td></tr>
+          <tr><td>Dynamika płac (% r/r)</td><td>–</td><td>6,3</td><td>6,4</td></tr>
+          <tr><td>WIBOR 3M (założenie, %)</td><td>3,85</td><td>3,87</td><td>3,87</td></tr>
+        </tbody></table></div>
+      <p class="small">Projekcja zakłada niezmienioną stopę referencyjną 3,75%. „WIBOR 3M” to założenie projekcji, a nie bieżące notowanie. Według NBP inflacja w 2027 r. z 50% prawdopodobieństwem zmieści się w przedziale 3,1–5,3% (cytowane za Bankier.pl).</p>
+    </div>
+    <div class="card">
+      <h3>Co dalej ze stopami? Rozbieżne oceny</h3>
+      <ul class="tight">
+        <li><strong>NBP (3 grudnia):</strong> prezes nie wykluczył podwyżki w 2027 r.; ocenił ok. 50% szans na brak podwyżki. Kluczowy będzie I kwartał 2027. Jeśli szok energetyczny się utrzyma, a program osłonowy „Ceny Paliw Niżej” wygaśnie, inflacja w I poł. 2027 może przekroczyć 3,5%. <span class="b m">media</span></li>
+        <li><strong>PKO BP:</strong> ekonomiści nie spodziewają się podwyżki, lecz dwóch obniżek w 2027 r. <span class="b m">media</span></li>
+        <li><strong>Część analityków (Bankier.pl):</strong> pierwsza podwyżka o 25 pb jest możliwa już w marcu 2027, choć wcześniejszy scenariusz większych podwyżek w I kw. stał się mniej prawdopodobny. <span class="b m">media</span></li>
+      </ul>
+      <p class="small">Wniosek: niepewność jest realna i symetryczna. Sprawdź swoją ratę w scenariuszach z sekcji <a href="#scenariusze">Scenariusze</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- DEMOGRAFIA -->
+<section id="demografia"><div class="wrap">
+  <h2>2. Demografia a popyt na mieszkania</h2>
+  <p class="lead">Populacja Polski maleje, ale popyt na mieszkania zależy też od liczby gospodarstw domowych, migracji do metropolii i jakości zasobu.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Urodzenia i zgony w 2025 r. (tys.) <span class="b o">GUS</span></h3>
+      <div id="ch_demo"></div>
+      <p class="small">Od 13 lat w Polsce więcej osób umiera niż się rodzi; saldo migracji zagranicznych jest dodatnie od 2016 r. (Raport Rządowej Rady Ludnościowej na podstawie GUS).</p>
+    </div>
+    <div class="card">
+      <h3>Kluczowe liczby <span class="b o">GUS</span></h3>
+      <ul class="tight">
+        <li>Ludność 31.12.2025: <strong>37,332 mln</strong> (−157 tys. r/r).</li>
+        <li>Współczynnik dzietności: <strong>1,068</strong> (2025) wobec 1,099 (2024); poziom zastępowalności to ok. 2,1.</li>
+        <li>I półrocze 2026: ludność 37,243 mln (−90 tys. od końca 2025); urodzenia 6,2‰, zgony 11,3‰, przyrost naturalny −5,1‰.</li>
+        <li>Rozwody w I poł. 2026: 31,5 tys.</li>
+      </ul>
+      <p class="small"><strong>Interpretacja autora (nie dane GUS):</strong> w perspektywie dekad mniejsza liczba osób w wieku „zakładania rodzin” ogranicza popyt, ale w najbliższych latach ważniejsze są dochody, kredyt i podaż w dużych miastach. Rośnie też znaczenie małych gospodarstw (single, seniorzy), więc potrzebne są mniejsze mieszkania i najem.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- PODAŻ -->
+<section id="podaz"><div class="wrap">
+  <h2>3. Podaż, budowa i oferta deweloperów</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Budownictwo mieszkaniowe 2026 <span class="b o">GUS</span></h3>
+      <ul class="tight">
+        <li>I–X 2026: oddano <strong>169,3 tys.</strong> mieszkań (+2,7% r/r, dane wstępne).</li>
+        <li>I–IX 2026: pozwolenia na <strong>216,0 tys.</strong> mieszkań (+12,3%), z czego deweloperzy 141,9 tys. (+16,6%). Średni metraż oddanego mieszkania: 88,4 m².</li>
+        <li>I–X 2026: rozpoczęte budowy rosły o ok. 3,1% r/r, czyli wolniej niż pozwolenia (pozwolenie nie jest startem budowy).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>II kwartał 2026 – przepływy (tys. mieszkań) <span class="b i">NBP via ZBP</span></h3>
+      <div id="ch_flow"></div>
+      <p class="small">Około 61% rozpoczętych mieszkań to budownictwo na sprzedaż i wynajem, a ok. 36% – indywidualne.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Oferta i sprzedaż nowych mieszkań (6 największych rynków, II kw. 2026) <span class="b i">NBP via ZBP</span></h3>
+    <ul class="tight">
+      <li>Sprzedano 11 364 kontrakty (−8,3% kw/kw), wprowadzono 13 077, a w ofercie pozostało <strong>64 377</strong> (I kw.: 62 528).</li>
+      <li>Szacowany czas sprzedaży bieżącej oferty: <strong>5,6 kwartału</strong> (rok wcześniej 6,5). Gotowych do zamieszkania było ok. 14,7 tys. lokali.</li>
+      <li>NBP ocenia rynek jako równoważący się: duża oferta ogranicza presję cenową, a popyt jest umiarkowany.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- CENY -->
+<section id="ceny"><div class="wrap">
+  <h2>4. Ceny mieszkań</h2>
+  <p class="lead">Ceny ofertowe (oczekiwania sprzedających) różnią się od transakcyjnych (faktycznie zapłaconych). Dla kupującego liczy się zwłaszcza ta druga – i miejsce na negocjacje.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3>Rynek pierwotny, III kw. 2026 – zł/m² <span class="b i">NBP (BaRN) via OnGeo</span></h3>
+      <div id="ch_price"></div>
+      <p class="small">Dla 7 największych miast: ceny ofertowe +4,5% r/r, transakcyjne +1,6% r/r; transakcje są średnio o 9,2% niższe od ofert (rok wcześniej 6,6%).</p>
+    </div>
+    <div class="card">
+      <h3>O ile transakcje są tańsze od ofert (rynek pierwotny) <span class="b i">NBP via OnGeo</span></h3>
+      <div id="ch_disc"></div>
+      <p class="small">Dane NBP to średnie; zależą od struktury sprzedanych mieszkań. Ceny z aktów notarialnych w okolicy sprawdzisz w RCN (Geoportal Krajowy; dane są bezpłatne od 13.02.2026).</p>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card">
+      <h3>Zmiana cen transakcyjnych r/r, II kw. 2026 – nominalnie (%) <span class="b i">NBP via ZBP</span></h3>
+      <div id="ch_nom"></div>
+      <p class="small">W relacji do wynagrodzeń ceny transakcyjne były niższe niż rok wcześniej we wszystkich grupach: rynek pierwotny −2,8% (Warszawa), −5,4% (6 największych miast), −2,1% (10 pozostałych); wtórny odpowiednio −3,8%, −4,8%, −2,6%. To poprawa relacji cen do dochodów, a nie gwałtowna korekta.</p>
+    </div>
+    <div class="card">
+      <h3>Rynek wtórny, III kw. 2026 (średnie transakcyjne) <span class="b m">Bankier.pl</span></h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Miasto</th><th>zł/m²</th><th>kw/kw</th><th>r/r</th></tr></thead>
+        <tbody>
+          <tr><td>Warszawa</td><td>16 823</td><td>b.d.*</td><td>b.d.*</td></tr>
+          <tr><td>Kraków</td><td>14 090</td><td>+0,3%</td><td>+5,5%</td></tr>
+          <tr><td>Wrocław</td><td>12 086</td><td>+1,4%</td><td>+4,5%</td></tr>
+          <tr><td>Łódź</td><td>7 342</td><td>spadek*</td><td>spadek*</td></tr>
+        </tbody></table></div>
+      <p class="small">*Brak wartości w pozyskanym fragmencie źródła. Dane wtórne – metodologia może różnić się od NBP (np. AMRON podaje dla Warszawy 16 033 zł/m² jako średnią transakcyjną w III kw.). W Warszawie przeciętne pole negocjacji na rynku wtórnym wyniosło tylko ok. 1,2%.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- DOSTĘPNOŚĆ -->
+<section id="dostepnosc"><div class="wrap">
+  <h2>5. Dostępność mieszkań i czas potrzebny na zakup</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Ile m² nowego mieszkania „kupi” przeciętna pensja? <span class="b m">RynekPierwotny/GUS via media</span></h3>
+      <p>W III kw. 2026 przeciętne wynagrodzenie w sektorze przedsiębiorstw wystarczało na ok. <strong>0,57 m²</strong> w Warszawie i <strong>0,79 m²</strong> w Katowicach. To miara orientacyjna, bo nie uwzględnia kredytu ani wkładu własnego.</p>
+      <p class="small">Eurostat (cytowany przez Rankomat.pl): relacja cen mieszkań do dochodów w Polsce w 2025 r. była najkorzystniejsza od 2017 r. <span class="b m">media</span></p>
+    </div>
+    <div class="card">
+      <h3>Zdolność kredytowa pod presją <span class="b m">media / ZBP</span></h3>
+      <ul class="tight">
+        <li>AMRON-SARFiN: we wrześniu mediana zdolności kredytowej modelowej 3-osobowej rodziny spadła o ok. 40 tys. zł; banki zaostrzyły kryteria z powodu rosnących stawek IRS i obaw inflacyjnych.</li>
+        <li>Metrohouse (wg rp.pl): zdolność rodziny 2+2 spadła z rekordowych 803 tys. zł (II kw.) do 751 tys. zł.</li>
+        <li>Banki nie liczą świadczenia 800+ jako „stabilnego dochodu stałego” (rekomendacja KNF), co obniża zdolność rodzin.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Kalkulator: ile czasu zajmie uzbieranie wkładu własnego?</h3>
+    <p class="small">Wartości domyślne są <strong>przykładowe</strong> (cena m² to średnia transakcyjna NBP dla 7 największych miast, rynek pierwotny, III kw.). Wpisz własne założenia – to symulacja, nie prognoza.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Cena m² (zł)<input class="calc-in" id="t_m2" type="number" inputmode="decimal" value="14515" min="0"></label>
+      <label>Metraż (m²)<input class="calc-in" id="t_area" type="number" inputmode="decimal" value="50" min="0"></label>
+      <label>Wymagany wkład (%)<input class="calc-in" id="t_down" type="number" inputmode="decimal" value="20" min="0" max="100"></label>
+      <label>Obecne oszczędności (zł)<input class="calc-in" id="t_saved" type="number" inputmode="decimal" value="30000" min="0"></label>
+      <label>Odkładasz miesięcznie (zł)<input class="calc-in" id="t_month" type="number" inputmode="decimal" value="2500" min="0"></label>
+      <label>Oprocentowanie oszczędności (% rocznie)<input class="calc-in" id="t_rate" type="number" inputmode="decimal" value="3" step="0.1"></label>
+      <label>Wzrost cen mieszkań (% rocznie)<input class="calc-in" id="t_pg" type="number" inputmode="decimal" value="2" step="0.1"></label>
+      <label>Wzrost Twoich oszczędności (% rocznie)<input class="calc-in" id="t_sg" type="number" inputmode="decimal" value="4" step="0.1"></label>
+      <label class="check"><input class="calc-in" id="t_rkm" type="checkbox"> Uwzględnij gwarancję BGK (RKM, uproszczenie)</label>
+    </form>
+    <div class="out" id="t_out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- FINANSOWANIE -->
+<section id="finansowanie"><div class="wrap">
+  <h2>6. Finansowanie: kredyty, programy państwa, wskaźniki</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Rynek kredytów mieszkaniowych <span class="b i">AMRON / NBP via ZBP</span></h3>
+      <ul class="tight">
+        <li>III kw. 2026: <strong>85,9 tys.</strong> nowych kredytów o wartości <strong>41,85 mld zł</strong> (rekord wartościowy); po trzech kwartałach 242,5 tys. kredytów i ponad 115 mld zł.</li>
+        <li>Średnia kwota kredytu: <strong>487 427 zł</strong>; kredyty &gt;500 tys. zł to 38,2% sprzedaży; LtV &gt;80% – 24,8%.</li>
+        <li>NBP (II kw.): ok. <strong>45%</strong> zakupów nowych mieszkań finansowano środkami własnymi (58% kwartał wcześniej), a stan kredytów mieszkaniowych wynosił 530,1 mld zł.</li>
+        <li>Po raz pierwszy od trzech kwartałów spadła liczba nowych wniosków kredytowych.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Oprocentowanie – widełki orientacyjne <span class="b m">serwisy kredytowe</span></h3>
+      <ul class="tight">
+        <li>Listopad 2026 (szacunek serwisu pośrednika): zmienne ok. <strong>5,2–6,4%</strong>, stałe na 5 lat ok. <strong>5,9–7,5%</strong>. To <u>nie oferta banku</u>, a zakres zależy od wkładu, dochodów i marży.</li>
+        <li>Bankier.pl (sierpień): oprocentowanie stałe było wyższe niż zmienne – za pewność raty płacisz premię.</li>
+        <li>Różnica między najtańszym a najdroższym kredytem w rankingu pośrednika (500 tys. zł, 20 lat, 20% wkładu) sięgała 183 560 zł – <strong>porównuj oferty</strong>.</li>
+      </ul>
+      <p class="small">Brak mi zweryfikowanych, bieżących marż i prowizji poszczególnych banków; sprawdź je w bankach i niezależnych rankingach (Bankier.pl, Money.pl, Rankomat.pl, Totalmoney.pl).</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>WIBOR → POLSTR (zmiana wskaźnika w kredytach zmiennych) <span class="b i">Mapa drogowa / media</span></h3>
+    <ul class="tight">
+      <li>Od <strong>1 stycznia 2027</strong> banki mają oferować nowe kredyty zmienne oparte na POLSTR (np. „POLSTR 1M Stopa Składana”), a nie na WIBOR; część banków (m.in. PKO BP, ING, Pekao, mBank, Millennium) już uruchomiła takie oferty.</li>
+      <li>Sam POLSTR nie gwarantuje tańszego kredytu – liczy się też marża. W przykładzie PKO BP dla 400 tys. zł rata mogła być niższa o ok. 50 zł (rp.pl).</li>
+      <li>Istniejące umowy: według doniesień WIBOR ma być publikowany do końca 2036 r.; przy konwersji może pojawić się spread korygujący. Szczegóły prawne się doprecyzowują – przy aneksie czytaj dokładnie, jaki wskaźnik i jaka marża zastępują dotychczasowe.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin:18px 0 8px">Programy i ulgi dla kupujących</h3>
+  <div class="grid two">
+    <div class="card">
+      <h3>Rodzinny Kredyt Mieszkaniowy (RKM) <span class="b o">gov.pl</span></h3>
+      <ul class="tight">
+        <li>Gwarancja BGK zastępuje część wkładu własnego; kredyt do 100% ceny zakupu lub kosztów budowy. Łączna wartość gwarancji i wkładu: do 200 tys. zł oraz nie więcej niż 20% (w określonych przypadkach 30%) kosztów.</li>
+        <li>Warunek: brak własności mieszkania/domu w gospodarstwie (wyjątek: rodziny z min. 2 dzieci – limity metrażu 50/75/90 m²); brak darowizny nieruchomości w ostatnich 5 latach; limity ceny za m² (aktualne – BGK).</li>
+        <li><strong>Spłata rodzinna:</strong> 20 tys. zł przy drugim, 60 tys. zł przy trzecim i kolejnym dziecku. Możliwe też dla singli i par bez dzieci.</li>
+        <li>Kredyty z gwarancją można udzielać do 31.12.2030 (ustawa). Nie ma limitu wieku w ustawie; kryteria banku obowiązują.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pozostałe rozwiązania</h3>
+      <ul class="tight">
+        <li><strong>PCC 0% przy pierwszym mieszkaniu z rynku wtórnego</strong> (od 31.08.2023, art. 9 pkt 17 ustawy o PCC) <span class="b o">ustawa</span>. Uwaga: spory fiskusa z NSA, gdy współkupujący ma już nieruchomość – skonsultuj z notariuszem lub doradcą podatkowym.</li>
+        <li><strong>Konto Mieszkaniowe</strong> (ustawa z 26.05.2023, tekst jedn. Dz.U. 2026 poz. 1210) – oszczędzanie z możliwością premii mieszkaniowej; sprawdź aktualne warunki w ustawie i w banku. <span class="b o">Sejm</span></li>
+        <li><strong>Bezpieczny Kredyt 2%</strong> – nabór zakończony (istniejące umowy są obsługiwane). <span class="b m">media</span></li>
+        <li><strong>„Kredyt #naStart” / „Pierwsze Klucze”</strong> – według przeglądów rynkowych z jesieni 2026 nie weszły w życie (projekty wycofane). <span class="b m">media</span> Sprawdź status na gov.pl/MRiT.</li>
+        <li><strong>Kredyt z gwarancją BGK na partycypację w SIM/TBS i wkład spółdzielczy</strong> – projekt rządowy w przygotowaniu (nie zakup na własność). <span class="b m">media</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Kalkulator kredytu i test odporności na zmiany stóp</h3>
+    <p class="small">Wartości przykładowe. Domyślne oprocentowanie 6,01% to średnia nowych kredytów w III kw. 2026 (NBP via AMRON), a nie Twoja oferta. Kredyt: rata równa (annuitetowa) lub malejąca.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Cena mieszkania (zł)<input class="calc-in" id="c_price" type="number" inputmode="decimal" value="700000" min="0"></label>
+      <label>Wkład własny (%)<input class="calc-in" id="c_down" type="number" inputmode="decimal" value="20" min="0" max="100"></label>
+      <label>Okres (lata)<input class="calc-in" id="c_years" type="number" inputmode="decimal" value="25" min="1" max="40"></label>
+      <label>Oprocentowanie (% rocznie)<input class="calc-in" id="c_rate" type="number" inputmode="decimal" value="6.01" step="0.01"></label>
+      <label>Rodzaj rat<select class="calc-in" id="c_type"><option value="ann">równe</option><option value="dec">malejące</option></select></label>
+      <label>Prowizja (%)<input class="calc-in" id="c_fee" type="number" inputmode="decimal" value="0" step="0.1" min="0"></label>
+      <label>Dochód netto gosp. dom. (zł/mies.)<input class="calc-in" id="c_income" type="number" inputmode="decimal" value="10000" min="0"></label>
+    </form>
+    <div class="out" id="c_out" aria-live="polite"></div>
+    <h3 style="margin-top:14px">Co jeśli stopy się zmienią? (wzrost/spadek oprocentowania)</h3>
+    <div class="tablewrap"><div id="c_stress"></div></div>
+    <h3 style="margin-top:14px">Mapa scenariuszy: rata miesięczna przy zmianie ceny i oprocentowania</h3>
+    <div class="tablewrap"><div id="c_heat"></div></div>
+    <p class="small">Przy zmianie ceny zachowany jest ten sam procent wkładu własnego. Pierwsza rata dla wybranego rodzaju rat.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Orientacyjna zdolność kredytowa (uproszczona)</h3>
+    <p class="small">To <strong>nie jest</strong> scoring banku. Banki liczą zdolność własnymi metodami i bufory ryzyka stóp – możesz je tu zasymulować.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Dochód netto (zł/mies.)<input class="calc-in" id="k_income" type="number" inputmode="decimal" value="10000" min="0"></label>
+      <label>Inne zobowiązania (zł/mies.)<input class="calc-in" id="k_oblig" type="number" inputmode="decimal" value="500" min="0"></label>
+      <label>Maks. udział obsługi długu w dochodzie (%)<input class="calc-in" id="k_dsti" type="number" inputmode="decimal" value="40" min="1" max="100"></label>
+      <label>Bufor stopy (p.p.)<input class="calc-in" id="k_buf" type="number" inputmode="decimal" value="2.5" step="0.1" min="0"></label>
+    </form>
+    <p class="small">Wykorzystuje okres i oprocentowanie z kalkulatora powyżej.</p>
+    <div class="out" id="k_out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- NAJEM i SPOŁECZNE -->
+<section id="najem"><div class="wrap">
+  <h2>7. Najem, mieszkania społeczne i komunalne</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Najem – dostępność wzrasta <span class="b i">Rankomat.pl / Rentier.io</span></h3>
+      <ul class="tight">
+        <li>X 2026: w 17 miastach aktywnych było 69 907 ofert (o 19% więcej niż rok wcześniej); stawki w średnio <strong>+2,8% r/r</strong> – wolniej niż inflacja (3,5%) i płace (6,1%).</li>
+        <li>Najem 50 m² pochłania średnio mniej dochodu pary niż w 2021 r. w 12 z 13 miast wojewódzkich.</li>
+        <li>Czynsz jako % dochodu pary (50 m², oba dochody = 80% przeciętnej płacy w mieście):</li>
+      </ul>
+      <div id="ch_rent"></div>
+    </div>
+    <div class="card">
+      <h3>Średnie ofertowe czynsze, lipiec 2026 (zł/mies.) <span class="b m">Otodom Analytics</span></h3>
+      <div id="ch_rent2"></div>
+      <p class="small">Średnia ofertowa w miastach wojewódzkich ok. 2 697 zł (−0,7% r/r). Różne raporty stosują inne metodologie (rodzaj i metraż lokali) – nie mieszaj liczb z różnych źródeł.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Mieszkania społeczne (TBS, SIM), komunalne i „luka czynszowa”</h3>
+    <div class="grid">
+      <div><div class="kpi"><div class="l">TBS+SIM oddały I–VIII 2026 <span class="b m">GUS via media</span></div><div class="v">4 163</div><div class="s">+84,8% r/r (cały 2025: 4 383)</div></div></div>
+      <div><div class="kpi"><div class="l">W budowie (SBC), koniec VIII <span class="b m">KZN via media</span></div><div class="v">7 707</div><div class="s">mieszkań w społecznym budownictwie czynszowym</div></div></div>
+      <div><div class="kpi"><div class="l">Edycja SBC 2026 <span class="b m">MRiT/BGK via media</span></div><div class="v">183 inwestycje</div><div class="s">kredyty BGK ok. 2,2 mld zł; 9 574 mieszkania</div></div></div>
+      <div><div class="kpi"><div class="l">Gminy: ukończone I poł. 2026 <span class="b m">GUS via media</span></div><div class="v">389</div><div class="s">mieszkań komunalnych (rok wcześniej 514)</div></div></div>
+    </div>
+    <ul class="tight">
+      <li>Według GUS (cytowanego przez media) na mieszkanie komunalne czeka <strong>ponad 120 tys.</strong> gospodarstw. Resort rozwoju mówi o ok. 4 mln rodzin w „luce czynszowej” (za zamożnych na komunalne, za mało zamożnych na kredyt lub najem rynkowy) – to szacunek resortu cytowany przez media.</li>
+      <li>Przykład kolejek: Gdańsk, koniec 2025 – 720 wnioskodawców na lokal z zasobu gminy (462 komunalny, 258 socjalny) i 398 osób czekających na TBS.</li>
+      <li>NIK krytykował tempo zakładania SIM bez analizy potrzeb; rząd planuje zmiany w nadzorze nad spółkami SIM (media).</li>
+      <li>Państwo uruchomiło publiczną <strong>Mapę Inwestycji Mieszkaniowych</strong> (19.11.2026) z inwestycjami TBS/SIM i komunalnymi.</li>
+      <li><strong>Jak ubiegać się:</strong> nie ma jednej ogólnopolskiej kolejki do TBS/SIM – każdy nabór prowadzi gmina lub spółka (kryteria dochodowe, często partycypacja). Komunalne: wniosek w urzędzie gminy.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Kalkulator: wynajem czy zakup na kredyt?</h3>
+    <p class="small">Używa ceny, wkładu, okresu i oprocentowania z kalkulatora kredytu. Porównuje majątek netto po wybranym horyzoncie: kupujący = wartość mieszkania − saldo kredytu; najemca = wkład i różnice w miesięcznych kosztach zainwestowane z oprocentowaniem. Pomija podatki i koszty transakcji; zakłada stałe oprocentowanie. Wartości przykładowe.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Czynsz najmu (zł/mies.)<input class="calc-in" id="r_rent" type="number" inputmode="decimal" value="3200" min="0"></label>
+      <label>Koszty właściciela (czynsz adm., ubezp., podatki; zł/mies.)<input class="calc-in" id="r_owner" type="number" inputmode="decimal" value="700" min="0"></label>
+      <label>Horyzont (lata)<input class="calc-in" id="r_T" type="number" inputmode="decimal" value="10" min="1" max="40"></label>
+      <label>Wzrost cen mieszkań (%/rok)<input class="calc-in" id="r_gp" type="number" inputmode="decimal" value="2" step="0.1"></label>
+      <label>Wzrost czynszu najmu (%/rok)<input class="calc-in" id="r_gr" type="number" inputmode="decimal" value="3" step="0.1"></label>
+      <label>Oprocentowanie oszczędności (%/rok)<input class="calc-in" id="r_dep" type="number" inputmode="decimal" value="3" step="0.1"></label>
+    </form>
+    <div class="out" id="r_out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- PORÓWNYWARKA -->
+<section id="porownywarka"><div class="wrap">
+  <h2>8. Porównywarka ofert mieszkaniowych i kredytowych</h2>
+  <p class="lead">Wpisz do trzech ofert (mieszkań lub wariantów finansowania). Wartości domyślne są <strong>przykładowe</strong> – zastąp je własnymi.</p>
+  <div class="grid" id="offers"></div>
+  <div class="card" style="margin-top:14px"><div class="tablewrap" id="o_out" aria-live="polite"></div>
+  <p class="small">Zielone: najkorzystniejsza wartość w wierszu. „Całkowity koszt kredytu” = odsetki + prowizja + koszty jednorazowe. Raty równe. Nie uwzględnia zmian stóp – użyj scenariuszy z sekcji 9.</p></div>
+</div></section>
+
+<!-- SCENARIUSZE -->
+<section id="scenariusze"><div class="wrap">
+  <h2>9. Scenariusze rynkowe i prognozy</h2>
+  <p class="lead">Poniżej oparte na źródłach przesłanki oraz narzędzie do sprawdzenia własnej raty. <strong>Brak mi wiarygodnej oficjalnej prognozy cen mieszkań</strong> – scenariusze są ilustracyjne, nie są prognozą autora ani instytucji.</p>
+  <div class="grid">
+    <div class="card"><h3>Scenariusz A: stopy bez zmian</h3>
+      <p class="small">Zgodny z założeniem projekcji NBP (3,75%) i oceną ok. 50% szans na brak podwyżki.</p>
+      <ul class="tight"><li>Rata przy stałej stopie ≈ dziś.</li><li>Ceny: kontynuacja stabilizacji nominalnej i powolnej poprawy relacji do płac (NBP, II kw.).</li></ul></div>
+    <div class="card"><h3>Scenariusz B: podwyżki w 2027</h3>
+      <p class="small">Przesłanki: inflacja 4,2% w projekcji NBP na 2027, szok energetyczny, wygaśnięcie programu osłonowego.</p>
+      <ul class="tight"><li>Wyższe raty zmiennych kredytów, spadek zdolności kredytowej (już widoczny).</li><li>Mniejszy popyt, więcej negocjacji; ryzyko dla nadmiernie zadłużonych.</li></ul></div>
+    <div class="card"><h3>Scenariusz C: obniżki w 2027</h3>
+      <p class="small">Przesłanka: oczekiwania części ekonomistów (PKO BP – dwie obniżki).</p>
+      <ul class="tight"><li>Niższe raty i wyższa zdolność kredytowa.</li><li>Możliwy wzrost popytu i cen – korzyść z taniejącego kredytu może zostać „zjedzona” przez wyższe ceny.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Zastosuj scenariusz stóp w kalkulatorze kredytu</h3>
+    <div class="chips" id="sc_btns">
+      <button type="button" data-d="-1">Obniżki −1 p.p.</button>
+      <button type="button" data-d="-0.5">−0,5 p.p.</button>
+      <button type="button" data-d="0">Bazowy (6,01%)</button>
+      <button type="button" data-d="1">+1 p.p.</button>
+      <button type="button" data-d="2">Szok +2 p.p.</button>
+    </div>
+    <p class="small" id="sc_msg">Wybierz scenariusz – oprocentowanie w kalkulatorze (sekcja 6) zostanie ustawione względem średniej 6,01%. Wyniki zobaczysz w „Co jeśli stopy się zmienią?” i w mapie scenariuszy.</p>
+  </div>
+</div></section>
+
+<!-- PORADNIK -->
+<section id="poradnik"><div class="wrap">
+  <h2>10. Poradnik według sytuacji życiowej</h2>
+  <div class="tabs" role="tablist" aria-label="Sytuacje życiowe">
+    <button role="tab" id="tab1" aria-controls="p1" aria-selected="true">Młody singiel</button>
+    <button role="tab" id="tab2" aria-controls="p2" aria-selected="false" tabindex="-1">Para</button>
+    <button role="tab" id="tab3" aria-controls="p3" aria-selected="false" tabindex="-1">Rodzina z dziećmi</button>
+    <button role="tab" id="tab4" aria-controls="p4" aria-selected="false" tabindex="-1">Osoby dojrzałe (50+)</button>
+    <button role="tab" id="tab5" aria-controls="p5" aria-selected="false" tabindex="-1">Najem / mieszkanie społeczne</button>
+    <button role="tab" id="tab6" aria-controls="p6" aria-selected="false" tabindex="-1">Budowa domu</button>
+  </div>
+  <div class="card panel" id="p1" role="tabpanel" aria-labelledby="tab1">
+    <ul class="tight">
+      <li>Jedna pensja oznacza niższą zdolność kredytową – sprawdź kalkulatorem w sekcji 6 i unikaj brania maksimum.</li>
+      <li>RKM jest dostępny także dla singli (gwarancja zamiast wkładu własnego), ale obowiązują limity cen za m².</li>
+      <li>Kupujesz pierwsze mieszkanie z rynku wtórnego? Zwolnienie z PCC może zaoszczędzić tysiące złotych.</li>
+      <li>Porównaj koszt najmu z ratą; w wielu miastach najem pochłania ok. 21–30% dochodu pary (sekcja 7).</li>
+      <li>Zbuduj fundusz awaryjny – zatrudnienie w firmach spada (−0,7% r/r), a stopy mogą wzrosnąć.</li>
+    </ul>
+  </div>
+  <div class="card panel" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <ul class="tight">
+      <li>Dwa dochody zwiększają zdolność, ale zadbaj o scenariusz utraty jednego z nich (test odporności w sekcji 6).</li>
+      <li>Przy współkupowaniu sprawdź skutki własności: jeśli jedna osoba ma już nieruchomość, fiskus i sądy spierały się o zwolnienie z PCC.</li>
+      <li>Porównaj kilka mieszkań w porównywarce (sekcja 8): cena m², rata, koszty miesięczne.</li>
+      <li>Rozważ, czy pierwsze mieszkanie ma być docelowe, czy „na start” – koszty transakcji zwracają się w dłuższym horyzoncie.</li>
+    </ul>
+  </div>
+  <div class="card panel" id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
+    <ul class="tight">
+      <li>RKM: spłata rodzinna 20 tys. zł (2. dziecko) i 60 tys. zł (3. i kolejne); ustawa dopuszcza posiadanie innego mieszkania w rodzinach min. 2 dzieci w ramach limitów metrażu (50/75/90 m²).</li>
+      <li>800+ nie jest traktowane przez banki jako stabilny dochód stały (rekomendacja KNF) – zdolność może być niższa, niż sugerują stare kalkulatory.</li>
+      <li>Rozważ większy metraż i bufor na wzrost rat; kredyt zmienny wymaga odporności na +2 p.p.</li>
+      <li>Sprawdź nabory TBS/SIM i kryteria dochodowe w gminie.</li>
+    </ul>
+  </div>
+  <div class="card panel" id="p4" role="tabpanel" aria-labelledby="tab4" hidden>
+    <ul class="tight">
+      <li>Ustawa o RKM nie wyznacza limitu wieku, ale banki same oceniają wiek i maksymalny okres kredytu – zapytaj o to przed złożeniem wniosku.</li>
+      <li>Krótszy okres kredytu oznacza wyższą ratę – użyj kalkulatora do porównania 10, 15 i 20 lat.</li>
+      <li>Sprzedaż większego mieszkania i zakup mniejszego lub najem bywają tańsze niż kredyt w późnym wieku.</li>
+      <li>Rynek najmu staje się bardziej dostępny (oferta +19% r/r), co wzmacnia pozycję najemców.</li>
+    </ul>
+  </div>
+  <div class="card panel" id="p5" role="tabpanel" aria-labelledby="tab5" hidden>
+    <ul class="tight">
+      <li>Negocjuj czynsz: po sezonie (X–XII) oferta się przerzedza, a właściciele nieobsadzonych lokali bywają bardziej skłonni do ustępstw (Rankomat/Rentier.io).</li>
+      <li>TBS/SIM: sprawdź nabory w swojej gminie i Mapę Inwestycji Mieszkaniowych; przygotuj dokumenty dochodowe i środki na partycypację.</li>
+      <li>Mieszkania komunalne: wniosek w urzędzie gminy – kolejki bywają długie (np. Gdańsk).</li>
+    </ul>
+  </div>
+  <div class="card panel" id="p6" role="tabpanel" aria-labelledby="tab6" hidden>
+    <ul class="tight">
+      <li>RKM może sfinansować budowę domu jednorodzinnego wraz z zakupem działki i wykończeniem (gov.pl).</li>
+      <li>Około 36% rozpoczętych w II kw. 2026 mieszkań to budownictwo indywidualne (NBP via ZBP).</li>
+      <li><strong>Brak mi wiarygodnych, aktualnych kosztów budowy 1 m² domu</strong> – nie podaję liczb. Zbierz kosztorysy od wykonawców i dodaj bufor na zmiany cen materiałów i robocizny.</li>
+      <li>Sprawdź miejscowy plan zagospodarowania i uzbrojenie działki przed zakupem (np. w Geoportalu Krajowym).</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- BRAKI -->
+<section id="braki"><div class="wrap">
+  <h2>11. Braki danych i ograniczenia</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><strong>Oferty bank po banku:</strong> brak zweryfikowanych, bieżących marż, prowizji i warunków wszystkich banków; podaję widełki z serwisów pośredników (dane wtórne) i kalkulatory.</li>
+      <li><strong>Deficyt mieszkaniowy:</strong> brak jednej oficjalnej, porównywalnej liczby; są dane cząstkowe (kolejki komunalne, „luka czynszowa”) o różnych metodologiach.</li>
+      <li><strong>Prognoza cen mieszkań:</strong> nie znalazłem wiarygodnej oficjalnej prognozy; scenariusze są ilustracyjne.</li>
+      <li><strong>Koszty budowy domu:</strong> brak wiarygodnego aktualnego zestawienia.</li>
+      <li><strong>Limity cen za m² w RKM</strong> i pełne warunki Konta Mieszkaniowego: sprawdź na stronach BGK/gov.pl i w ustawie.</li>
+      <li><strong>Gospodarstwa domowe:</strong> publikowana przez GUS prognoza gospodarstw domowych pochodzi z 2016 r., więc jej nie używam.</li>
+      <li><strong>Rynek wtórny:</strong> część liczb (Warszawa, Łódź) jest niepełna w pozyskanych fragmentach źródeł.</li>
+      <li><strong>Różne daty i metodologie:</strong> dane pochodzą z różnych okresów (od lipca do grudnia 2026) i od różnych instytucji (NBP, AMRON, Otodom, GUS) – ceny różnią się w zależności od zbioru transakcji.</li>
+      <li>Inflacja za listopad to dane wstępne (szybki szacunek); pełne dane GUS wyjdą 15 grudnia 2026.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- SŁOWNIK -->
+<section id="slownik"><div class="wrap">
+  <h2>12. Słownik pojęć</h2>
+  <div class="card"><dl class="gloss">
+    <div><dt>Stopa referencyjna NBP</dt><dd>Główna stopa procentowa banku centralnego; wpływa na koszt pieniądza w gospodarce i pośrednio na oprocentowanie kredytów.</dd></div>
+    <div><dt>WIBOR / POLSTR</dt><dd>Wskaźniki referencyjne używane do oprocentowania kredytów zmiennych. POLSTR (oparty o stawki overnight) ma zastąpić WIBOR w nowych produktach od 2027 r.</dd></div>
+    <div><dt>Marża</dt><dd>Stała część oprocentowania kredytu ustalana przez bank, doliczana do wskaźnika referencyjnego.</dd></div>
+    <div><dt>RRSO</dt><dd>Rzeczywista roczna stopa oprocentowania – uwzględnia oprocentowanie i koszty kredytu; służy do porównywania ofert.</dd></div>
+    <div><dt>LtV</dt><dd>Stosunek kwoty kredytu do wartości nieruchomości. Im wyższy, tym zwykle droższy kredyt i wyższe wymagania banku.</dd></div>
+    <div><dt>Wkład własny</dt><dd>Część ceny płacona z własnych środków. W RKM może go zastąpić gwarancja BGK.</dd></div>
+    <div><dt>Oprocentowanie zmienne / okresowo stałe</dt><dd>Zmienne zależy od wskaźnika referencyjnego; okresowo stałe jest niezmienne np. przez 5 lat, potem się zmienia.</dd></div>
+    <div><dt>Rata równa / malejąca</dt><dd>Równa – stała kwota (przy stałej stopie); malejąca – wyższa na początku, potem niższa; łączne odsetki są zwykle niższe.</dd></div>
+    <div><dt>Cena ofertowa vs transakcyjna</dt><dd>Ofertowa to cena z ogłoszenia, transakcyjna to cena faktycznie zapłacona (akt notarialny, umowa).</dd></div>
+    <div><dt>PCC</dt><dd>Podatek od czynności cywilnoprawnych (2% przy rynku wtórnym); pierwsze mieszkanie z rynku wtórnego może być zwolnione.</dd></div>
+    <div><dt>RKM</dt><dd>Rodzinny Kredyt Mieszkaniowy – program z gwarancją BGK zastępującą część wkładu własnego, ze spłatą rodzinną przy kolejnych dzieciach.</dd></div>
+    <div><dt>TBS / SIM / KZN / SBC</dt><dd>Towarzystwa Budownictwa Społecznego / Społeczne Inicjatywy Mieszkaniowe / Krajowy Zasób Nieruchomości / Społeczne Budownictwo Czynszowe – mieszkania na wynajem po umiarkowanych czynszach.</dd></div>
+    <div><dt>BGK</dt><dd>Bank Gospodarstwa Krajowego – państwowy bank rozwoju; udziela m.in. gwarancji i kredytów w programach mieszkaniowych.</dd></div>
+    <div><dt>Zdolność kredytowa</dt><dd>Maksymalna kwota kredytu, jaką bank uzna za możliwą do obsługi przy Twoich dochodach i zobowiązaniach.</dd></div>
+  </dl></div>
+</div></section>
+
+<!-- ŹRÓDŁA -->
+<section id="zrodla"><div class="wrap">
+  <h2>13. Źródła</h2>
+  <div class="card"><ul class="src tight">
+    <li><span class="b o">NBP</span> Decyzje RPP (grudzień 2026) – relacja: <a href="https://bank.pl/?p=566893" target="_blank" rel="noopener">bank.pl</a>; <a href="https://nbp.pl/projekcja-inflacji-i-pkb-listopad-2026/" target="_blank" rel="noopener">Projekcja inflacji i PKB – listopad 2026</a>; <a href="https://nbp.pl/wp-content/uploads/2026/11/Raport-o-inflacji-PL-listopad-2026.pdf" target="_blank" rel="noopener">Raport o inflacji – listopad 2026</a></li>
+    <li><span class="b o">GUS</span> Szybki szacunek CPI, XI 2026 – relacje: <a href="https://comparic.pl/rpp-bez-presji-na-zmiane-stop/" target="_blank" rel="noopener">Comparic</a>, <a href="https://www.analizy.pl/puls-rynku/41260/inflacja-cpi-listopad-2026" target="_blank" rel="noopener">Analizy.pl</a></li>
+    <li><span class="b o">GUS</span> <a href="https://publikacje.new.stat.gov.pl/file/231416/download?token=YL2NNZSs" target="_blank" rel="noopener">Budownictwo mieszkaniowe I–IX 2026</a>; I–X 2026 – <a href="https://finwire.pl/artykuly/pozwolenia-na-mieszkania-styczen-pazdziernik-2026-gus-rozpoczete-budowy" target="_blank" rel="noopener">Finwire</a></li>
+    <li><span class="b o">GUS</span> Wynagrodzenia X 2026 – <a href="https://forsal.pl/gospodarka/artykuly/11350295,wynagrodzenie-w-przedsiebiorstwach-w-pazdzierniku-gus-podal-najnowsze.html" target="_blank" rel="noopener">Forsal.pl</a>; bezrobocie – <a href="https://www.infor.pl/prawo/nowosci-prawne/7723464,w-polsce-pkb-rosnie-ale-bezrobocie-tez-zwolnienia-grupowe-w-setkach-firm.html" target="_blank" rel="noopener">Infor.pl</a></li>
+    <li><span class="b o">GUS / RRL</span> <a href="https://rrl.stat.gov.pl/Files/dla-mediow/Raport2025_informacje_prasowe_285x19_20261116.pdf" target="_blank" rel="noopener">Sytuacja demograficzna Polski. Raport 2025</a>; I półrocze 2026 – <a href="https://biznes.interia.pl/gospodarka/news-w-rok-ubylo-159-tys-osob-w-polsce-zmiany-demograficzne-juz-p,nId,23518504" target="_blank" rel="noopener">Interia</a></li>
+    <li><span class="b i">NBP via ZBP</span> <a href="https://bank.pl/raport-nbp-rynek-mieszkaniowy-w-ii-kwartale-2026-r-kredyt-przyspiesza-ceny-pozostaja-stabilne/" target="_blank" rel="noopener">Raport NBP: rynek mieszkaniowy w II kw. 2026</a></li>
+    <li><span class="b i">NBP (BaRN) via OnGeo</span> <a href="https://blog.ongeo.pl/ceny-ofertowe-a-transakcyjne-mieszkan-rynek-pierwotny-nbp" target="_blank" rel="noopener">Ceny ofertowe a transakcyjne, III kw. 2026</a></li>
+    <li><span class="b i">AMRON/ZBP</span> <a href="https://bank.pl/rekordowa-akcja-kredytowa-przy-slabnacej-dostepnosci-finansowania-raport-amron-sarfin/" target="_blank" rel="noopener">Raport AMRON-SARFiN 3/2026</a></li>
+    <li><span class="b o">gov.pl</span> <a href="https://www.gov.pl/web/rozwoj-technologia/mieszkanie-bez-wkladu-wlasnego2" target="_blank" rel="noopener">Rodzinny kredyt mieszkaniowy (MRiT)</a>; <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/1210/text.pdf" target="_blank" rel="noopener">Ustawa o Koncie Mieszkaniowym (tekst jedn.)</a></li>
+    <li><span class="b m">media</span> PCC – <a href="https://rynekpierwotny.pl/wiadomosci-mieszkaniowe/podatek-pcc-w-nieruchomosciach/1655/" target="_blank" rel="noopener">RynekPierwotny.pl</a>; POLSTR – <a href="https://bank.pl/?p=514154" target="_blank" rel="noopener">BANK.pl (mapa drogowa)</a>, <a href="https://www.pit.pl/?p=58037" target="_blank" rel="noopener">PIT.pl</a></li>
+    <li><span class="b m">media</span> Stopy 2027 – <a href="https://www.obserwatorfinansowy.pl/forma/dispatches/prezes-nbp-i-kwartal-2027-r-kluczowy-dla-decyzji-rpp/" target="_blank" rel="noopener">Obserwator Finansowy</a>, <a href="https://www.bankier.pl/wiadomosc/Decyzja-Rady-Polityki-Pienieznej-w-grudniu-2026-Stopy-nadal-bez-zmian-9238719.html" target="_blank" rel="noopener">Bankier.pl</a></li>
+    <li><span class="b m">media</span> Dostępność – <a href="https://comparic.pl/ile-metrow-mieszkania-kupisz-za-pensje-w-warszawie-niewiele-ponad-pol/" target="_blank" rel="noopener">Comparic</a>; zdolność – <a href="https://www.rp.pl/nieruchomosci-mieszkaniowe/art45521291-mieszkania-uzywane-najdluzej-sprzedaja-sie-w-warszawie" target="_blank" rel="noopener">Rzeczpospolita</a></li>
+    <li><span class="b i">Rankomat/Rentier.io</span> <a href="https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-najem-mieszkan-listopad-2026-r" target="_blank" rel="noopener">Najem mieszkań, listopad 2026</a>; <span class="b m">Otodom</span> <a href="https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf" target="_blank" rel="noopener">Raport z rynku najmu, lipiec 2026</a></li>
+    <li><span class="b m">media</span> Budownictwo społeczne – <a href="https://xyz.pl/budownictwo-spoleczne-bije-rekordy-ale-wzrost-liczby-mieszkan-nie-rozwiazuje-problemu/" target="_blank" rel="noopener">XYZ.pl</a>, <a href="https://ilezametr.pl/mapa-inwestycji-mieszkaniowych-2026-tbs-sim-mieszkania-komunalne-7-1-mld-zl-jak-sprawdzic/" target="_blank" rel="noopener">IleZaMetr.pl</a>, <a href="https://is.gdansk.pl/dom-i-ogrod/ile-sie-czeka-na-mieszkanie-komunalne/" target="_blank" rel="noopener">InfoSerwis Gdańsk</a></li>
+  </ul>
+  <p class="small">Linki prowadzą do stron zewnętrznych; wersje i dane mogą się zmieniać. Zawsze sprawdzaj aktualne informacje u źródła (GUS, NBP, BGK, gov.pl, bank).</p></div>
+</div></section>
+</main>
+
+<footer id="autor">
+  <div class="wrap">
+    <h2 style="margin-top:0">O autorze</h2>
+    <p><strong>Damian Kita</strong> – autor strony. Kontakt i profile: <a href="https://linktr.ee/kitadamian" target="_blank" rel="noopener">linktr.ee/kitadamian</a></p>
+    <p class="small">Strona ma charakter informacyjny i edukacyjny. Nie stanowi rekomendacji inwestycyjnej, porady finansowej, prawnej ani podatkowej. Kalkulatory i scenariusze są uproszczone i ilustracyjne – rzeczywiste warunki ustala bank lub doradca. Treść przygotowano z pomocą narzędzia AI na podstawie źródeł publicznych dostępnych 8.12.2026; przed decyzją zweryfikuj dane w źródłach.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var nf0=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0});
+var nf1=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
+var nf2=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+function zl(v){return isFinite(v)?nf0.format(Math.round(v))+'\u00a0zł':'—'}
+function pc(v){return isFinite(v)?nf1.format(v)+'%':'—'}
+function val(id){var el=$(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0}
+
+/* ---------- finanse ---------- */
+function pmt(P,rate,years){var n=Math.round(years*12);if(n<=0||P<=0)return 0;var r=rate/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function pvOf(pay,rate,years){var n=Math.round(years*12);if(n<=0||pay<=0)return 0;var r=rate/1200;return r===0?pay*n:pay*(1-Math.pow(1+r,-n))/r}
+function loanCost(P,rate,years,type){
+  var n=Math.round(years*12),r=rate/1200;
+  if(n<=0||P<=0)return{first:0,last:0,interest:0};
+  if(type==='dec')return{first:P/n+P*r,last:P/n*(1+r),interest:r*P*(n+1)/2};
+  var a=pmt(P,rate,years);return{first:a,last:a,interest:a*n-P};
+}
+function balanceAfter(P,rate,years,k){
+  var n=Math.round(years*12);if(k>=n)return 0;var r=rate/1200,a=pmt(P,rate,years);
+  return r===0?P-a*k:P*Math.pow(1+r,k)-a*(Math.pow(1+r,k)-1)/r;
+}
+
+/* ---------- wykresy poziome ---------- */
+function hbars(id,rows,series,opt){
+  opt=opt||{};var el=$(id);if(!el)return;
+  var max=0;rows.forEach(function(r){r.v.forEach(function(x){max=Math.max(max,Math.abs(x))})});max=max||1;
+  var leg=series.length>1?'<div class="legend">'+series.map(function(s,i){return'<span><i class="sw s'+i+'"></i>'+s+'</span>'}).join('')+'</div>':'';
+  var f=opt.fmt||function(x){return nf1.format(x)};
+  el.setAttribute('role','group');el.setAttribute('aria-label',opt.label||'Wykres');
+  el.innerHTML=leg+rows.map(function(r){
+    return'<div class="hb-row"><div class="hb-l">'+r.l+'</div><div class="hb-b">'+r.v.map(function(x,i){
+      var w=Math.max(1,Math.abs(x)/max*100);
+      return'<div class="hb-line"><div class="hb-track"><div class="hb-bar s'+i+(x<0?' neg':'')+'" style="width:'+w+'%"></div></div><span class="hb-v">'+f(x)+'</span></div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+function drawCharts(){
+  hbars('ch_demo',[{l:'Urodzenia',v:[238]},{l:'Zgony',v:[406]}],['tys.'],{fmt:function(x){return nf0.format(x)+' tys.'},label:'Urodzenia i zgony w 2025 roku'});
+  hbars('ch_flow',[{l:'Pozwolenia',v:[76.4]},{l:'Rozpoczęte',v:[65.2]},{l:'Oddane',v:[49.4]}],['tys. mieszkań'],{fmt:function(x){return nf1.format(x)+' tys.'},label:'Pozwolenia, rozpoczęte i oddane mieszkania w II kwartale 2026'});
+  hbars('ch_price',[
+    {l:'Warszawa',v:[18839,16755]},{l:'Gdańsk',v:[17323,15435]},{l:'Kraków',v:[17141,15258]},{l:'Wrocław',v:[16198,14052]},
+    {l:'Szczecin',v:[13691,12002]},{l:'Opole',v:[12033,11473]},{l:'7 największych',v:[15986,14515]}
+  ],['Cena ofertowa','Cena transakcyjna'],{fmt:function(x){return nf0.format(x)},label:'Ceny ofertowe i transakcyjne na rynku pierwotnym w III kwartale 2026'});
+  hbars('ch_disc',[
+    {l:'Łódź',v:[14.8]},{l:'Wrocław',v:[13.3]},{l:'Szczecin',v:[12.3]},{l:'Warszawa',v:[11.1]},{l:'Kraków',v:[11.0]},{l:'Gdańsk',v:[10.9]},{l:'7 największych',v:[9.2]}
+  ],['% poniżej oferty'],{fmt:function(x){return nf1.format(x)+'%'},label:'Różnica między ceną ofertową i transakcyjną'});
+  hbars('ch_nom',[
+    {l:'Pierwotny: Warszawa',v:[2.4]},{l:'Pierwotny: 6 miast',v:[-0.4]},{l:'Pierwotny: 10 miast',v:[3.1]},
+    {l:'Wtórny: Warszawa',v:[1.3]},{l:'Wtórny: 6 miast',v:[0.3]},{l:'Wtórny: 10 miast',v:[2.6]}
+  ],['% r/r'],{fmt:function(x){return(x>0?'+':'')+nf1.format(x)+'%'},label:'Zmiana cen transakcyjnych rok do roku w II kwartale 2026'});
+  hbars('ch_rent',[
+    {l:'Katowice',v:[20.9]},{l:'Bydgoszcz',v:[25.6]},{l:'Szczecin',v:[26.1]},{l:'Lublin',v:[26.5]},{l:'Wrocław',v:[27.5]},{l:'Warszawa',v:[30.1]}
+  ],['% dochodu pary'],{fmt:function(x){return nf1.format(x)+'%'},label:'Udział czynszu w dochodzie pary'});
+  hbars('ch_rent2',[
+    {l:'Warszawa',v:[4918]},{l:'Wrocław',v:[3037]},{l:'Zielona Góra',v:[2360]},{l:'Katowice',v:[2342]},{l:'Bydgoszcz',v:[2245]},{l:'Białystok',v:[2084]},{l:'Kielce',v:[2064]}
+  ],['zł/mies.'],{fmt:function(x){return nf0.format(x)+' zł'},label:'Średnie ofertowe czynsze w lipcu 2026'});
+}
+
+/* ---------- kalkulator czasu oszczędzania ---------- */
+function calcTime(){
+  var p0=val('t_m2')*val('t_area'),pcn=val('t_down')/100,s0=val('t_saved'),m0=val('t_month'),rs=val('t_rate'),gp=val('t_pg'),gm=val('t_sg'),rkm=$('t_rkm').checked;
+  function need(m){var price=p0*Math.pow(1+gp/100,m/12);var req=pcn*price;if(rkm)req=Math.max(0,req-Math.min(req,200000));return{price:price,req:req}}
+  var fv=s0,month=0,n=need(0),ok=fv>=n.req;
+  while(!ok&&month<600){month++;var sav=m0*Math.pow(1+gm/100,Math.floor((month-1)/12));fv=fv*(1+rs/1200)+sav;n=need(month);if(fv>=n.req)ok=true}
+  var n0=need(0),html='<div>Cena mieszkania dziś: <strong>'+zl(p0)+'</strong>; wymagany wkład dziś: <strong>'+zl(n0.req)+'</strong>'+(rkm?' (po uwzględnieniu gwarancji)':'')+'.</div>';
+  if(!ok){html+='<div class="big bad">&gt; 50 lat</div><div class="small">Przy tych założeniach wkład nie zostanie zebrany – zwiększ oszczędzanie, rozważ tańsze mieszkanie lub program z gwarancją.</div>'}
+  else if(month===0){html+='<div class="big good">Wkład już zebrany</div>'}
+  else{var y=Math.floor(month/12),mm=month%12;html+='<div class="big">'+y+' lat '+mm+' mies.</div><div class="small">Wtedy cena ≈ '+zl(n.price)+', wymagany wkład ≈ '+zl(n.req)+'. Symulacja przy założonym wzroście cen i oszczędności.</div>'}
+  $('t_out').innerHTML=html;
+}
+
+/* ---------- kalkulator kredytu ---------- */
+function calcLoan(){
+  var price=val('c_price'),d=val('c_down'),yrs=val('c_years'),rate=val('c_rate'),fee=val('c_fee'),inc=val('c_income'),type=$('c_type').value;
+  var down=price*d/100,P=Math.max(0,price-down),c=loanCost(P,rate,yrs,type),feeAmt=P*fee/100;
+  var ltv=price>0?P/price*100:0,ratio=inc>0?c.first/inc*100:NaN;
+  var h='<div class="small">Kredyt: <strong>'+zl(P)+'</strong> (wkład '+zl(down)+', LtV '+pc(ltv)+')</div>';
+  h+=type==='dec'?'<div class="big">'+zl(c.first)+' → '+zl(c.last)+'</div><div class="small">pierwsza → ostatnia rata</div>':'<div class="big">'+zl(c.first)+' / mies.</div>';
+  h+='<div class="small">Odsetki łącznie: <strong>'+zl(c.interest)+'</strong>; prowizja: '+zl(feeAmt)+'; koszt kredytu (odsetki + prowizja): <strong>'+zl(c.interest+feeAmt)+'</strong>; do spłaty: '+zl(P+c.interest+feeAmt)+'.</div>';
+  if(isFinite(ratio)){h+='<div class="small">Rata/dochód: <strong class="'+(ratio>40?'bad':ratio>30?'warn':'good')+'">'+pc(ratio)+'</strong>'+(ratio>40?' – wysokie obciążenie, mały margines bezpieczeństwa.':'')+'</div>'}
+  if(ltv>80)h+='<div class="small warn">LtV powyżej 80% zwykle oznacza droższy kredyt lub dodatkowe zabezpieczenia.</div>';
+  $('c_out').innerHTML=h;
+
+  var deltas=[-1,0,1,2,3],base=c.first;
+  var t='<table><thead><tr><th>Zmiana stopy</th><th>Oprocentowanie</th><th>Pierwsza rata</th><th>Zmiana raty</th>'+(inc>0?'<th>Rata/dochód</th>':'')+'</tr></thead><tbody>';
+  deltas.forEach(function(dl){var r2=Math.max(0,rate+dl),cc=loanCost(P,r2,yrs,type);var diff=cc.first-base;
+    t+='<tr><td>'+(dl>0?'+':'')+nf1.format(dl)+' p.p.</td><td>'+pc(r2)+'</td><td>'+zl(cc.first)+'</td><td class="'+(diff>0?'worst':diff<0?'best':'')+'">'+(diff>0?'+':'')+zl(diff)+'</td>'+(inc>0?'<td>'+pc(cc.first/inc*100)+'</td>':'')+'</tr>'});
+  $('c_stress').innerHTML=t+'</tbody></table>';
+
+  var pf=[0.9,1,1.1],rd=[-1,0,1,2];
+  var m='<table class="heat"><thead><tr><th>Stopa \\ cena</th>'+pf.map(function(f){return'<th>'+(f===1?'bez zmian':(f>1?'+10%':'−10%'))+'<br><span class="small">'+zl(price*f)+'</span></th>'}).join('')+'</tr></thead><tbody>';
+  rd.forEach(function(dl){m+='<tr><td>'+(dl>0?'+':'')+nf1.format(dl)+' p.p.<br><span class="small">'+pc(Math.max(0,rate+dl))+'</span></td>'+pf.map(function(f){var P2=price*f*(1-d/100),cc=loanCost(P2,Math.max(0,rate+dl),yrs,type);return'<td>'+zl(cc.first)+'</td>'}).join('')+'</tr>'});
+  $('c_heat').innerHTML=m+'</tbody></table>';
+}
+function calcCap(){
+  var inc=val('k_income'),ob=val('k_oblig'),ds=val('k_dsti'),buf=val('k_buf'),yrs=val('c_years'),rate=val('c_rate');
+  var maxPay=Math.max(0,inc*ds/100-ob),cap=pvOf(maxPay,rate+buf,yrs);
+  $('k_out').innerHTML='<div>Maks. rata wg założeń: <strong>'+zl(maxPay)+'</strong></div><div class="big">≈ '+zl(cap)+'</div><div class="small">Orientacyjna maks. kwota kredytu przy stopie '+pc(rate+buf)+' (oprocentowanie + bufor) i okresie '+yrs+' lat. Rzeczywista decyzja banku może być inna.</div>';
+}
+function calcRent(){
+  var price=val('c_price'),d=val('c_down'),yrs=val('c_years'),rate=val('c_rate');
+  var down=price*d/100,P=Math.max(0,price-down),a=pmt(P,rate,yrs);
+  var rent0=val('r_rent'),own=val('r_owner'),T=val('r_T'),gp=val('r_gp'),gr=val('r_gr'),dep=val('r_dep');
+  var m=Math.round(T*12),nloan=Math.round(yrs*12),fv=down;
+  for(var t=1;t<=m;t++){var rent=rent0*Math.pow(1+gr/100,Math.floor((t-1)/12));var out=(t<=nloan?a:0)+own;fv=fv*(1+dep/1200)+(out-rent)}
+  var V=price*Math.pow(1+gp/100,T),bal=balanceAfter(P,rate,yrs,Math.min(m,nloan)),eq=V-bal,diff=eq-fv;
+  var h='<div class="small">Rata: <strong>'+zl(a)+'</strong> + koszty właściciela '+zl(own)+' = <strong>'+zl(a+own)+'</strong> mies. vs czynsz <strong>'+zl(rent0)+'</strong>.</div>';
+  h+='<div class="small">Po '+T+' latach – kupujący: wartość mieszkania '+zl(V)+' − saldo kredytu '+zl(bal)+' = <strong>'+zl(eq)+'</strong>; najemca (zainwestowane środki): <strong>'+zl(fv)+'</strong>.</div>';
+  h+='<div class="big '+(diff>=0?'good':'bad')+'">'+(diff>=0?'Zakup lepszy o ':'Najem lepszy o ')+zl(Math.abs(diff))+'</div><div class="small">Wynik silnie zależy od założeń (ceny, czynsz, oprocentowanie). Pomija podatki, koszty transakcji i ryzyko stóp.</div>';
+  $('r_out').innerHTML=h;
+}
+
+/* ---------- porównywarka ---------- */
+var offerDefs=[
+  {key:'name',label:'Nazwa',type:'text'},
+  {key:'price',label:'Cena zakupu (zł)',n:1},{key:'area',label:'Metraż (m²)',n:1},{key:'down',label:'Wkład własny (zł)',n:1},
+  {key:'rate',label:'Oprocentowanie (%)',n:1,step:'0.01'},{key:'yrs',label:'Okres (lata)',n:1},{key:'fee',label:'Prowizja (%)',n:1,step:'0.1'},
+  {key:'one',label:'Koszty jednorazowe (zł)',n:1},{key:'adm',label:'Czynsz adm./opłaty (zł/mies.)',n:1}
+];
+var offerDefaults=[
+  {name:'Oferta A',price:650000,area:50,down:130000,rate:6.0,yrs:25,fee:0,one:15000,adm:600},
+  {name:'Oferta B',price:720000,area:55,down:144000,rate:5.8,yrs:25,fee:1,one:15000,adm:700},
+  {name:'Oferta C',price:580000,area:45,down:116000,rate:6.3,yrs:30,fee:0,one:12000,adm:500}
+];
+function buildOffers(){
+  var box=$('offers'),h='';
+  for(var i=0;i<3;i++){
+    h+='<div class="card"><h3>Oferta '+(i+1)+'</h3><div class="fields" style="grid-template-columns:1fr">';
+    offerDefs.forEach(function(f){
+      var v=offerDefaults[i][f.key];
+      h+='<label>'+f.label+'<input class="calc-in" id="o'+i+'_'+f.key+'" '+(f.type==='text'?'type="text"':'type="number" inputmode="decimal" min="0" step="'+(f.step||'any')+'"')+' value="'+v+'"></label>';
+    });
+    h+='</div></div>';
+  }
+  box.innerHTML=h;
+}
+function calcOffers(){
+  var rows=[];
+  for(var i=0;i<3;i++){
+    var g=function(k){return val('o'+i+'_'+k)};
+    var name=$('o'+i+'_name').value||('Oferta '+(i+1));
+    var price=g('price'),area=g('area'),down=g('down'),rate=g('rate'),yrs=g('yrs'),fee=g('fee'),one=g('one'),adm=g('adm');
+    var P=Math.max(0,price-down),a=pmt(P,rate,yrs),n=Math.round(yrs*12),interest=a*n-P,feeAmt=P*fee/100;
+    rows.push({name:name,m2:area>0?price/area:NaN,P:P,ltv:price>0?P/price*100:NaN,rate:a,monthly:a+adm,interest:interest,credit:interest+feeAmt+one,total:price+interest+feeAmt+one+adm*n});
+  }
+  var defs=[['Cena za m²','m2',zl,1],['Kwota kredytu','P',zl,0],['LtV','ltv',pc,0],['Rata miesięczna','rate',zl,1],['Rata + opłaty miesięcznie','monthly',zl,1],['Odsetki łącznie','interest',zl,1],['Całkowity koszt kredytu*','credit',zl,1],['Łączny koszt zakupu i utrzymania w okresie kredytu','total',zl,1]];
+  var t='<table><thead><tr><th></th>'+rows.map(function(r){return'<th>'+r.name.replace(/</g,'&lt;')+'</th>'}).join('')+'</tr></thead><tbody>';
+  defs.forEach(function(d){
+    var vals=rows.map(function(r){return r[d[1]]}),min=Math.min.apply(null,vals.filter(isFinite));
+    t+='<tr><td>'+d[0]+'</td>'+vals.map(function(v){return'<td class="'+(d[3]&&isFinite(v)&&v===min?'best':'')+'">'+d[2](v)+'</td>'}).join('')+'</tr>';
+  });
+  $('o_out').innerHTML=t+'</tbody></table>';
+}
+
+/* ---------- scenariusze ---------- */
+var BASE_RATE=6.01;
+function bindScenarios(){
+  var btns=document.querySelectorAll('#sc_btns button');
+  Array.prototype.forEach.call(btns,function(b){b.addEventListener('click',function(){
+    var d=parseFloat(b.getAttribute('data-d'));var r=Math.max(0,BASE_RATE+d);
+    $('c_rate').value=r.toFixed(2);
+    $('sc_msg').textContent='Ustawiono oprocentowanie '+nf2.format(r)+'% w kalkulatorze kredytu (sekcja 6). Przewiń do wyników: „Co jeśli stopy się zmienią?” i mapy scenariuszy.';
+    recalc();
+  })});
+}
+
+/* ---------- karty z zakładkami ---------- */
+function bindTabs(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function select(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=$(x.getAttribute('aria-controls'));if(p)p.hidden=!on})}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var j=i;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else return;
+      e.preventDefault();tabs[j].focus();select(tabs[j]);
+    });
+  });
+}
+
+/* ---------- motyw ---------- */
+function bindTheme(){
+  var root=document.documentElement,btn=$('themeBtn'),modes=['auto','light','dark'],labels={auto:'Motyw: auto',light:'Motyw: jasny',dark:'Motyw: ciemny'},cur='auto';
+  try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')cur=s}catch(e){}
+  function apply(){if(cur==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',cur);btn.textContent=labels[cur]}
+  apply();
+  btn.addEventListener('click',function(){cur=modes[(modes.indexOf(cur)+1)%modes.length];try{if(cur==='auto')localStorage.removeItem('theme');else localStorage.setItem('theme',cur)}catch(e){}apply()});
+}
+
+function recalc(){calcTime();calcLoan();calcCap();calcRent();calcOffers()}
+document.addEventListener('DOMContentLoaded',function(){
+  buildOffers();drawCharts();bindTabs();bindTheme();bindScenarios();recalc();
+  document.addEventListener('input',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('calc-in'))recalc()});
+  document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('calc-in'))recalc()});
+});
+})();
+</script>
+</body>
+</html>
